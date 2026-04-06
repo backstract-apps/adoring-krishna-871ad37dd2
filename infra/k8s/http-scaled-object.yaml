@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: adoring-krishna-871ad37dd2-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-f3563e-coll-10bb2c62200f40c3a395fbd6c07fb4cc/ # e.g. /infallible-naveen-... adoring-krishna-871ad37dd2/
+  scaleTargetRef:
+    name: adoring-krishna-871ad37dd2-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: adoring-krishna-871ad37dd2-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
